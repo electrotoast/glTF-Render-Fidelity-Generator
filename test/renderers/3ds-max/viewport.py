@@ -133,6 +133,13 @@ class Capture:
             if self.sky is not None:
                 rt.delete(self.sky)
                 self.sky = None
+            # A fresh single-viewport layout can inherit wireframe. MAXtoA can
+            # report a started session while Nitrous still displays wireframe.
+            view = rt.NitrousGraphicsManager.GetActiveViewportSetting()
+            view.VisualStyleMode = rt.Name('Realistic')
+            view.ShowEdgedFacesEnabled = False
+            if str(view.VisualStyleMode).lower() != 'realistic':
+                raise RuntimeError('Arnold viewport requires a shaded viewport')
             ops = rt.MAXtoAViewportOps
             ops.device = rt.Name('gpu')
             ops.resolutionDivisor, ops.maxUpscale, ops.interactivity = 1, 1, 0
