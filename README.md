@@ -18,6 +18,23 @@ Command                         | Description
 `npm run clean`                 | Deletes all build artifacts
 `npm run test`                  | Run a render fidelity check comparing `<model-viewer>` to other renderers
 `npm run render-goldens`        | Render the "golden" images for all renderers
+`npm run render-goldens:max -- khronos-Box` | Capture both native 3ds Max viewport modes for one named scenario on Windows
+
+### 3ds Max viewport captures
+
+Run in a signed-in Windows desktop session with 3ds Max 2027.3, the built-in glTF importer, MAXtoA and an Arnold-compatible GPU. The launcher uses Python 3.11+ with Pillow and NumPy. Set `MAX_EXE` if Max is outside its standard 2027 installation directory, or `PYTHON` to select the Python executable. Build this repository first and initialize its pinned sample asset submodule. The local driver creates and closes its own interactive Max instance for each scenario.
+
+```sh
+npm run build
+npm run render-goldens:max -- khronos-Box
+npm run render-goldens:max -- khronos-DamagedHelmet
+npm run render-goldens:max -- khronos-Box 3ds-max-nitrous
+npm run render-goldens:max -- khronos-Box 3ds-max-arnold-accelerated
+```
+
+The command consumes the named generator scenario, including its merged camera, resolution and HDR settings. It crops the overscanned native camera view at the generator's device pixel ratio. The camera gate lies inside the captured viewport to exclude labels and frame guides without scaling the pixels. Each golden in `test/goldens/<scenario>/` has a JSON receipt with the source hashes, viewport settings, display transform, camera and exact output bounds.
+
+Nitrous uses its Realistic style, High Quality preset and a native Skylight mapped to the scenario HDR. Arnold uses its GPU viewport with full resolution and quality. With the skybox hidden, Nitrous supplies native viewport alpha. Arnold supplies opaque display pixels, so the driver measures object coverage against two camera background colors under identical HDR lighting. This alpha method requires visible uncovered background and targets opaque surfaces. The launcher rejects blended and transmissive materials when this method would be needed. Native material translation, tone mapping and filtering remain visible in the comparison.
 
 ### Fidelity Test CLI
 

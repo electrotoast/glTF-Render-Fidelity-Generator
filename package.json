@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --experimental-modules ./lib/workflows/test-fidelity.js --config=./test/config.json",
     "render-goldens": "node --experimental-modules ./lib/workflows/render-goldens.js --config=./test/config.json",
+    "render-goldens:max": "node ./test/renderers/3ds-max/run.mjs",
     "build": "tsc && rollup -c",
     "prepare": "scripts/fetch-khronos-gltf-samples.sh",
     "clean": "rm -rf ./dist ./lib ./test/results ./test/renderers/filament/{cmgen,ktx}"

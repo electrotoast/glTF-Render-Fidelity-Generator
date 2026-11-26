@@ -1,0 +1,71 @@
+{
+  "pid": 20144,
+  "maxVersion": "#(29000, 70, 0, 29, 3, 0, 31295, 2027, \".3\")",
+  "renderer": "Arnold",
+  "metreInSceneUnits": 100.0,
+  "cameraPosition": "[103.057,-178.5,119]",
+  "cameraTarget": "[0,0,0]",
+  "colorMode": "OCIO_Custom",
+  "colorSpace": "linear_rec709",
+  "display": "#(true, \"sRGB\", \"glTF Neutral (LUT)\")",
+  "framebuffer": [
+    2077,
+    1830
+  ],
+  "overscanHorizontalFov": 52.53236770629883,
+  "outputSize": [
+    1536,
+    1536
+  ],
+  "scenario": {
+    "lighting": "../../../environments/lightroom_14b.hdr",
+    "dimensions": {
+      "width": 768,
+      "height": 768
+    },
+    "target": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "orbit": {
+      "theta": 30,
+      "phi": 60,
+      "radius": 2.38
+    },
+    "verticalFoV": 45,
+    "renderSkybox": false,
+    "name": "khronos-Box",
+    "model": "../../../glTF-Sample-Assets/Models/Box/glTF-Binary/Box.glb",
+    "exclude": [
+      "stellar"
+    ]
+  },
+  "modelSha256": "ed52f7192b8311d700ac0ce80644e3852cd01537e4d62241b9acba023da3d54e",
+  "environmentSha256": "adccd934033f8a6f71ee25208c5cc082ee5f8989c4ad66ea001d795760952b15",
+  "crop": [
+    270,
+    147,
+    1806,
+    1683
+  ],
+  "mode": "3ds-max-nitrous",
+  "settings": {
+    "preset": "quality",
+    "style": "Realistic",
+    "light": "sceneLight",
+    "skyMap": "osl_HDRIenv:OSL: HDRI Environment"
+  },
+  "settledSeconds": {
+    "3ds-max-nitrous-beauty.png": 10.57
+  },
+  "image": {
+    "sha256": "2ca100ef060439914bdb2ce08c494f831b224e21e4da7ecba8658dffcc685f0a",
+    "bounds": [
+      126,
+      240,
+      1322,
+      1473
+    ]
+  }
+}
