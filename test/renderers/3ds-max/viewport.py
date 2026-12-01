@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import sys
 import time
 import traceback
 from pathlib import Path
@@ -41,8 +42,23 @@ class Capture:
         rt.setQuietMode(True)
         if not rt.importFile(self.job['model'], rt.Name('noPrompt')):
             raise RuntimeError('3ds Max glTF import failed')
+        # The importer sets its own glTF Neutral view. Match the fidelity viewer's
+        # display transform on the native framebuffer, including emissive surfaces.
+        mgr = rt.ColorPipelineMgr
+        mgr.Mode = rt.Name('OCIO_Custom')
+        driver = Path(self.job['driverDirectory'])
+        mgr.OCIOConfigPath = self.job['ocioConfig']
+        mgr.RenderingColorSpace, mgr.DataColorSpace = 'linear_rec709', 'Raw'
+        for target in ('Global', 'Viewport'):
+            mgr.SetDefaultDisplayViewTransform(rt.Name(target), False,
+                                              display='sRGB', viewTransform='Babylon ACES')
+        if 'Babylon ACES' not in str(rt.execute('(local a,d,v; ColorPipelineMgr.GetDefaultDisplayViewTransform #Viewport &a &d &v; v)')):
+            raise RuntimeError('The Babylon display transform was not applied')
         if not any(not node.isTarget for node in rt.geometry):
             raise RuntimeError('The model import produced no geometry')
+        sys.path.insert(0, str(driver))
+        from material_inputs import apply_materials
+        material_report = apply_materials(rt, self.job['materials'])
         ratio = self.job['pixelRatio']
         w, h = (self.scenario['dimensions'][i] * ratio for i in ('width', 'height'))
         self.width, self.height = w, h
@@ -67,12 +83,15 @@ class Capture:
         self.cam = rt.targetCamera(name='Fidelity Camera', target=rt.targetObject(pos=target),
                                    pos=target + axis * (orbit['radius'] * unit))
         rt.viewport.setCamera(self.cam)
+        view = rt.NitrousGraphicsManager.GetActiveViewportSetting()
+        view.ColorPipelineAutomaticModeEnabled = True
         rt.displaySafeFrames = True
         rt.viewport.setGridVisibility(rt.viewport.activeViewport, False)
         rt.clearSelection()
         rt.hideByCategory.cameras = rt.hideByCategory.lights = rt.hideByCategory.helpers = True
         self.env = rt.osl_HDRIenv()
         self.env.HDRI = self.job['lighting']
+        self.env.HDRI_ColorSpace = 'linear_rec709'
         # The OSL shader uses atan2(x,y). Match the Cycles panorama's -atan2(y,x)+pi.
         self.env.rotation = 90.0
         self.env.clamp = False
@@ -81,11 +100,15 @@ class Capture:
             rt.renderers.current = rt.Arnold()
         rt.renderers.current.env_ibl_enable = True
         self.sky = None
-        self.report = dict(pid=os.getpid(), maxVersion=str(rt.maxVersion()),
+        self.report = dict(pid=os.getpid(), maxVersion=str(rt.maxVersion()), materials=material_report,
                            renderer=str(rt.classOf(rt.renderers.current)), metreInSceneUnits=unit,
                            cameraPosition=str(self.cam.pos), cameraTarget=str(target),
                            colorMode=str(rt.ColorPipelineMgr.Mode),
                            colorSpace=str(rt.ColorPipelineMgr.RenderingColorSpace),
+                           environmentRotation=float(self.env.rotation),
+                           environmentInput=str(self.env.HDRI_ColorSpace),
+                           viewportDisplay=str(view.ColorPipelineDisplay),
+                           viewportView=str(view.ColorPipelineViewTransform),
                            display=rt.execute('(local a,d,v; ColorPipelineMgr.GetDefaultDisplayViewTransform #Viewport &a &d &v; #(a,d,v) as string)'),
                            captures={})
         for mode in self.job['modes']:
@@ -115,20 +138,32 @@ class Capture:
         if self.mode == '3ds-max-nitrous':
             rt.MAXtoAViewportOps.off()
             self.sky = rt.SkyLight(name='Nitrous Environment')
-            self.sky.sky_mode = 1
-            self.sky.sky_color_map, self.sky.sky_color_map_on = self.env, True
+            # "Use Scene Environment" gives the skylight and material reflections the same HDR.
+            self.sky.sky_mode = 0
+            # Creating a light can unhide this category and expose its viewport gizmo.
+            rt.hideByCategory.lights = True
             view = rt.NitrousGraphicsManager.GetActiveViewportSetting()
             view.ViewportPreset = rt.Name('Quality')
+            base_preset = str(view.ViewportPreset)
             view.VisualStyleMode = view.ShowMaterialOption = rt.Name('Realistic')
             view.LightOption = rt.Name('SceneLight')
             view.ShowEdgedFacesEnabled = False
             view.ReflectionEnabled = view.ShadowsEnabled = view.UseTextureEnabled = True
+            view.ShowHighlightEnabled = view.ProgressiveRenderingEnabled = True
+            view.UseSimplifiedSkyLight = False
+            view.AmbientOcclusionEnabled = False  # The scenario supplies material occlusion.
+            view.ProgressiveFadingFactor = 0
             view.UseEnvironmentBackgroundColorEnabled = True
             rt.backgroundColor = rt.Color(0, 0, 0)
             rt.viewport.EnableSolidBackgroundColorMode(not skybox)
             rt.viewport.DispBkgImage = skybox
-            self.report['nitrous'] = dict(preset=str(view.ViewportPreset), style=str(view.VisualStyleMode),
-                                          light=str(view.LightOption), skyMap=str(self.sky.sky_color_map))
+            self.report['nitrous'] = dict(
+                basePreset=base_preset, preset=str(view.ViewportPreset), shadingLevel=int(view.ShadedRenderMode),
+                style=str(view.VisualStyleMode), light=str(view.LightOption),
+                skyMode=int(self.sky.sky_mode), skyMap=str(rt.environmentMap),
+                reflection=bool(view.ReflectionEnabled), highlights=bool(view.ShowHighlightEnabled),
+                simplifiedSkylight=bool(view.UseSimplifiedSkyLight),
+                progressive=bool(view.ProgressiveRenderingEnabled), ambientOcclusion=bool(view.AmbientOcclusionEnabled))
         elif self.plate == 'beauty':
             if self.sky is not None:
                 rt.delete(self.sky)

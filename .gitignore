@@ -1,4 +1,5 @@
 node_modules
+test/renderers/3ds-max/__pycache__/
 test/renderers/filament/ktx
 test/renderers/filament/cmgen
 test/results

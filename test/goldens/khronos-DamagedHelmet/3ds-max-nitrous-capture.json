@@ -1,13 +1,67 @@
 {
-  "pid": 78360,
+  "pid": 90064,
   "maxVersion": "#(29000, 70, 0, 29, 3, 0, 31295, 2027, \".3\")",
+  "materials": [
+    {
+      "name": "Material_MR",
+      "shader": "OpenPBR_Material",
+      "imported": {
+        "roughness": [
+          {
+            "file": "img1_B.jpg",
+            "input": "sRGB",
+            "uv": 1
+          }
+        ],
+        "metalness": []
+      },
+      "roughness": {
+        "file": "material-0-roughness-G.png",
+        "input": "raw",
+        "uv": 1,
+        "factor": 1.0
+      },
+      "metalness": {
+        "file": "material-0-metalness-B.png",
+        "input": "raw",
+        "uv": 1,
+        "factor": 1.0
+      },
+      "normal": [
+        {
+          "file": "img4.jpg",
+          "input": "raw",
+          "uv": 1
+        }
+      ],
+      "normalFlipGreen": true,
+      "baseTexture": [
+        {
+          "file": "img0.jpg",
+          "input": "sRGB",
+          "uv": 1
+        }
+      ],
+      "emissive": [
+        {
+          "file": "img2.jpg",
+          "input": "sRGB",
+          "uv": 1
+        }
+      ]
+    }
+  ],
   "renderer": "Arnold",
   "metreInSceneUnits": 100.0,
   "cameraPosition": "[0,-300,0]",
   "cameraTarget": "[0,0,0]",
   "colorMode": "OCIO_Custom",
   "colorSpace": "linear_rec709",
-  "display": "#(true, \"sRGB\", \"glTF Neutral (LUT)\")",
+  "environmentRotation": 90.0,
+  "environmentInput": "linear_rec709",
+  "viewportDisplay": "sRGB",
+  "viewportView": "Babylon ACES",
+  "display": "#(false, \"sRGB\", \"Babylon ACES\")",
   "framebuffer": [
     2077,
     1830
@@ -48,16 +102,24 @@
   ],
   "mode": "3ds-max-nitrous",
   "settings": {
-    "preset": "quality",
+    "basePreset": "quality",
+    "preset": "Customize",
+    "shadingLevel": 2,
     "style": "Realistic",
     "light": "sceneLight",
-    "skyMap": "osl_HDRIenv:OSL: HDRI Environment"
+    "skyMode": 0,
+    "skyMap": "osl_HDRIenv:OSL: HDRI Environment",
+    "reflection": true,
+    "highlights": true,
+    "simplifiedSkylight": false,
+    "progressive": true,
+    "ambientOcclusion": false
   },
   "settledSeconds": {
-    "3ds-max-nitrous-beauty.png": 12.25
+    "3ds-max-nitrous-beauty.png": 13.92
   },
   "image": {
-    "sha256": "b894a918e393464ceb39222ebbbcf0d45d52459f497b95135745527084c1414b",
+    "sha256": "0c357bee06e320cccfb6159423869774f852ea3a92eb9ddfd3a00b5c3025bd9c",
     "bounds": [
       273,
       265,

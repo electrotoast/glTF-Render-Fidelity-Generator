@@ -1,13 +1,30 @@
 {
-  "pid": 20144,
+  "pid": 69388,
   "maxVersion": "#(29000, 70, 0, 29, 3, 0, 31295, 2027, \".3\")",
+  "materials": [
+    {
+      "name": "Red",
+      "shader": "OpenPBR_Material",
+      "roughness": 1.0,
+      "metalness": 0.0,
+      "baseColor": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    }
+  ],
   "renderer": "Arnold",
   "metreInSceneUnits": 100.0,
   "cameraPosition": "[103.057,-178.5,119]",
   "cameraTarget": "[0,0,0]",
   "colorMode": "OCIO_Custom",
   "colorSpace": "linear_rec709",
-  "display": "#(true, \"sRGB\", \"glTF Neutral (LUT)\")",
+  "environmentRotation": 90.0,
+  "environmentInput": "linear_rec709",
+  "viewportDisplay": "sRGB",
+  "viewportView": "Babylon ACES",
+  "display": "#(false, \"sRGB\", \"Babylon ACES\")",
   "framebuffer": [
     2077,
     1830
@@ -51,16 +68,24 @@
   ],
   "mode": "3ds-max-nitrous",
   "settings": {
-    "preset": "quality",
+    "basePreset": "quality",
+    "preset": "Customize",
+    "shadingLevel": 2,
     "style": "Realistic",
     "light": "sceneLight",
-    "skyMap": "osl_HDRIenv:OSL: HDRI Environment"
+    "skyMode": 0,
+    "skyMap": "osl_HDRIenv:OSL: HDRI Environment",
+    "reflection": true,
+    "highlights": true,
+    "simplifiedSkylight": false,
+    "progressive": true,
+    "ambientOcclusion": false
   },
   "settledSeconds": {
-    "3ds-max-nitrous-beauty.png": 10.57
+    "3ds-max-nitrous-beauty.png": 11.36
   },
   "image": {
-    "sha256": "2ca100ef060439914bdb2ce08c494f831b224e21e4da7ecba8658dffcc685f0a",
+    "sha256": "95f07f62a4aee19d271e4ce3e3a39e7bd054024fa51b0d9c16421d2deb9b69f4",
     "bounds": [
       126,
       240,

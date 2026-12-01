@@ -1,13 +1,67 @@
 {
-  "pid": 78360,
+  "pid": 90064,
   "maxVersion": "#(29000, 70, 0, 29, 3, 0, 31295, 2027, \".3\")",
+  "materials": [
+    {
+      "name": "Material_MR",
+      "shader": "OpenPBR_Material",
+      "imported": {
+        "roughness": [
+          {
+            "file": "img1_B.jpg",
+            "input": "sRGB",
+            "uv": 1
+          }
+        ],
+        "metalness": []
+      },
+      "roughness": {
+        "file": "material-0-roughness-G.png",
+        "input": "raw",
+        "uv": 1,
+        "factor": 1.0
+      },
+      "metalness": {
+        "file": "material-0-metalness-B.png",
+        "input": "raw",
+        "uv": 1,
+        "factor": 1.0
+      },
+      "normal": [
+        {
+          "file": "img4.jpg",
+          "input": "raw",
+          "uv": 1
+        }
+      ],
+      "normalFlipGreen": true,
+      "baseTexture": [
+        {
+          "file": "img0.jpg",
+          "input": "sRGB",
+          "uv": 1
+        }
+      ],
+      "emissive": [
+        {
+          "file": "img2.jpg",
+          "input": "sRGB",
+          "uv": 1
+        }
+      ]
+    }
+  ],
   "renderer": "Arnold",
   "metreInSceneUnits": 100.0,
   "cameraPosition": "[0,-300,0]",
   "cameraTarget": "[0,0,0]",
   "colorMode": "OCIO_Custom",
   "colorSpace": "linear_rec709",
-  "display": "#(true, \"sRGB\", \"glTF Neutral (LUT)\")",
+  "environmentRotation": 90.0,
+  "environmentInput": "linear_rec709",
+  "viewportDisplay": "sRGB",
+  "viewportView": "Babylon ACES",
+  "display": "#(false, \"sRGB\", \"Babylon ACES\")",
   "framebuffer": [
     2077,
     1830
@@ -54,19 +108,19 @@
     "upscale": 1,
     "interactivity": 0.0,
     "stopped": true,
-    "alphaWhitePlateLevel": 186
+    "alphaWhitePlateLevel": 225
   },
   "settledSeconds": {
-    "3ds-max-arnold-accelerated-beauty.png": 24.69,
-    "3ds-max-arnold-accelerated-white.png": 19.62
+    "3ds-max-arnold-accelerated-beauty.png": 23.34,
+    "3ds-max-arnold-accelerated-white.png": 19.63
   },
   "image": {
-    "sha256": "0ed6f28df5121d07aeb284a6f58e6a7e36ccf05f9f8579b403aacb8296ad2881",
+    "sha256": "a833ee9b796e960ac63fd9e13d538707f1ecb38641c6c9365c4a40c8c9689417",
     "bounds": [
-      272,
+      273,
       265,
-      1262,
-      1461
+      1261,
+      1460
     ]
   }
 }

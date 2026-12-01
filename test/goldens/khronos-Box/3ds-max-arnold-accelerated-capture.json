@@ -1,13 +1,30 @@
 {
-  "pid": 20144,
+  "pid": 69388,
   "maxVersion": "#(29000, 70, 0, 29, 3, 0, 31295, 2027, \".3\")",
+  "materials": [
+    {
+      "name": "Red",
+      "shader": "OpenPBR_Material",
+      "roughness": 1.0,
+      "metalness": 0.0,
+      "baseColor": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    }
+  ],
   "renderer": "Arnold",
   "metreInSceneUnits": 100.0,
   "cameraPosition": "[103.057,-178.5,119]",
   "cameraTarget": "[0,0,0]",
   "colorMode": "OCIO_Custom",
   "colorSpace": "linear_rec709",
-  "display": "#(true, \"sRGB\", \"glTF Neutral (LUT)\")",
+  "environmentRotation": 90.0,
+  "environmentInput": "linear_rec709",
+  "viewportDisplay": "sRGB",
+  "viewportView": "Babylon ACES",
+  "display": "#(false, \"sRGB\", \"Babylon ACES\")",
   "framebuffer": [
     2077,
     1830
@@ -57,17 +74,17 @@
     "upscale": 1,
     "interactivity": 0.0,
     "stopped": true,
-    "alphaWhitePlateLevel": 186
+    "alphaWhitePlateLevel": 226
   },
   "settledSeconds": {
-    "3ds-max-arnold-accelerated-beauty.png": 18.95,
-    "3ds-max-arnold-accelerated-white.png": 19.22
+    "3ds-max-arnold-accelerated-beauty.png": 19.56,
+    "3ds-max-arnold-accelerated-white.png": 19.67
   },
   "image": {
-    "sha256": "83f42ade72d900711a0c063157fb27bf7a0abec517bb8a7b3d793404148fe05f",
+    "sha256": "e174eff14fb432dc81abeda9c82ce95cf1c16866de7cdd525d753482fab6d818",
     "bounds": [
-      125,
-      239,
+      126,
+      240,
       1324,
       1473
     ]

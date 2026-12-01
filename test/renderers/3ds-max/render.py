@@ -11,11 +11,33 @@ from urllib.parse import unquote, urlsplit
 
 import numpy as np
 from PIL import Image
+from material_inputs import prepare_materials
 
 
 def sha256(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def stage_display(work):
+    # Babylon's RRTAndODTFit is separable. The OCIO config supplies its input
+    # and output matrices, its camera exposure, and the display gamma.
+    knots = np.exp2(np.linspace(-10, 8, 97))
+    knots[0] = 0
+    fitted = ((knots * (knots + 0.0245786) - 0.000090537)
+              / (knots * (0.983729 * knots + 0.4329510) + 0.238081))
+    levels = [format(value, '.8g') for value in fitted]
+    # A 3D cube uses red as its fastest axis. Format each of the 97 scalar
+    # values once and stream blue slices to keep staging fast and bounded.
+    red_green = [f'{red} {green} ' for green in levels for red in levels]
+    with (work/'babylon-fit.cube').open('w', encoding='ascii', newline='\n') as lut:
+        lut.write('TITLE "Babylon 6.48.1 ACES fit"\nLUT_3D_SIZE 97\n'
+                  'DOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n')
+        for blue in levels:
+            lut.write('\n'.join(prefix + blue for prefix in red_green))
+            lut.write('\n')
+    source = Path(__file__).with_name('babylon.ocio')
+    return str(shutil.copy2(source, work/source.name))
 
 
 def stage(job, work):
@@ -52,7 +74,10 @@ def stage(job, work):
             if (material.get('alphaMode', 'OPAQUE') == 'BLEND'
                     or any(k in extensions for k in ('KHR_materials_transmission', 'KHR_materials_diffuse_transmission'))):
                 raise ValueError('Arnold background differencing has only been validated for opaque coverage.')
-    return dict(job, model=str(model), lighting=str(shutil.copy2(lighting, work/lighting.name)))
+    return dict(job, model=str(model), driverDirectory=str(Path(__file__).resolve().parent),
+                materials=prepare_materials(model, manifest, work),
+                ocioConfig=stage_display(work),
+                lighting=str(shutil.copy2(lighting, work/lighting.name)))
 
 
 def read_plate(path, crop):
