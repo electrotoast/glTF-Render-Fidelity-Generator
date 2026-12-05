@@ -1,0 +1,30 @@
+{
+  "Box": {
+    "new_vs_earlier_babylon_rgba_exact": false,
+    "babylon_rgb_error_on_opaque_interior": 5.66,
+    "3ds-max-nitrous": {
+      "capture_pixel_identity": true,
+      "silhouette_iou": 0.998798,
+      "mean_absolute_rgb_error": 2.506
+    },
+    "3ds-max-arnold-accelerated": {
+      "capture_pixel_identity": true,
+      "silhouette_iou": 0.998919,
+      "mean_absolute_rgb_error": 6.654
+    }
+  },
+  "DamagedHelmet": {
+    "new_vs_earlier_babylon_rgba_exact": false,
+    "babylon_rgb_error_on_opaque_interior": 4.432,
+    "3ds-max-nitrous": {
+      "capture_pixel_identity": true,
+      "silhouette_iou": 0.998497,
+      "mean_absolute_rgb_error": 11.815
+    },
+    "3ds-max-arnold-accelerated": {
+      "capture_pixel_identity": true,
+      "silhouette_iou": 0.998379,
+      "mean_absolute_rgb_error": 15.157
+    }
+  }
+}
